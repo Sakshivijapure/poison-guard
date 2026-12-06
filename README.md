@@ -69,6 +69,6 @@ label flip 72.8%, outlier 56.3%; 2.8% of clean data was lost.
   (the sweep showed ASR still 0.9957 at 3% and 0.0713 at 6%).
 
 ## Run it
-
+The first run takes several minutes while detector scores are computed.
 pip install -r requirements.txt
 python run_pipeline.py
