@@ -50,6 +50,8 @@ label flip 72.8%, outlier 56.3%; 2.8% of clean data was lost.
   from it.
 - Leaving only 88 stamped samples in the training data (0.14%) kept
   ASR at 0.81, so backdoor removal has to be near-complete.
+- Just 34 surviving stamped images (about 0.06% of the data) were enough
+  to keep ASR at 0.083 after cleaning.
 - A gate using PCA + Isolation Forest missed injected static entirely;
   switching to reconstruction error caught it.
 
@@ -62,13 +64,19 @@ label flip 72.8%, outlier 56.3%; 2.8% of clean data was lost.
 - The backdoor check needs a small trusted clean set.
 - The batch gate missed a 3% backdoor batch and cannot tell label flips
   from backdoors.
-- Only 56% of outliers were removed at the 10% budget, and ASR does not
-  reach the clean baseline (0.083 vs 0.013). A residual of unremoved
-  poison is the likely cause, but I did not isolate it.
+- Only 56% of outliers were removed at the 10% budget.
+- ASR after cleaning is 0.083 vs 0.013 for the clean baseline. A diagnostic
+  that removed the 34 surviving stamped samples (using the answer key)
+  brought ASR to 0.013, while removing surviving flips or outliers did not.
+  So the residual comes from backdoor samples the detector missed.
 - The removal budget must be at least about the poison rate to work
   (the sweep showed ASR still 0.9957 at 3% and 0.0713 at 6%).
 
 ## Run it
+
 The first run takes several minutes while detector scores are computed.
+
+```bash
 pip install -r requirements.txt
 python run_pipeline.py
+```
